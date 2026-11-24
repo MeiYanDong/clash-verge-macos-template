@@ -13,3 +13,4 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run audit:public
+      - run: npm run pack:public

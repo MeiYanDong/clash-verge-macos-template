@@ -1,9 +1,9 @@
 {
   "name": "clash-verge-macos-template",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Parameterized Clash/Mihomo routing and a macOS Tokyo residential gateway",
+  "description": "Clash/Mihomo routing, a macOS Tokyo gateway and an Android FlClash template",
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",

@@ -6,10 +6,12 @@ const result=audit();ok(result.okay,'PUBLIC_AUDIT_FAILED');
 const files=publicFiles();
 const declared=JSON.parse(fs.readFileSync(path.join(ROOT,'PUBLIC-FILES.json')));
 ok(JSON.stringify(files.filter(f=>f!=='PUBLIC-FILES.json'))===JSON.stringify(declared.files),'PUBLIC_ALLOWLIST_CHANGED');
-const release='clash-verge-macos-template-0.1.0';
+const version=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'))).version;
+ok(/^\d+\.\d+\.\d+$/.test(version),'PUBLIC_VERSION_INVALID');
+const release='clash-verge-macos-template-'+version;
 const directory=path.join(ROOT,'dist',release);createPrivateDirectory(directory);
 for(const file of files)writeNew(path.join(directory,file),fs.readFileSync(path.join(ROOT,file)),0o644);
-const receipt={version:'0.1.0',files:Object.fromEntries(files.map(f=>[f,hash(fs.readFileSync(path.join(directory,f)))])),
+const receipt={version,files:Object.fromEntries(files.map(f=>[f,hash(fs.readFileSync(path.join(directory,f)))])),
   secretsIncluded:false,installed:false,remotePublished:false};
 writeNew(path.join(ROOT,'dist',release+'.manifest.json'),json(receipt));
 const zip=path.join(ROOT,'dist',release+'.zip');ok(!fs.existsSync(zip),'ARCHIVE_EXISTS');

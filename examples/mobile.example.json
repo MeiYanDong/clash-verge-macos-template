@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "demo": true,
+  "residential": {
+    "type": "socks5",
+    "server": "tokyo.example.invalid",
+    "port": 1080,
+    "username": "EXAMPLE_ONLY",
+    "password": "EXAMPLE_ONLY"
+  }
+}

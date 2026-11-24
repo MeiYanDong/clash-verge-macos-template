@@ -1,5 +1,7 @@
 # 配置与更新
 
+本页针对电脑的 `basic` / `macos` 配置。Android / FlClash 使用独立的 `examples/mobile.example.json` 和生成器，见 [手机版说明](MOBILE.md)。
+
 以 `examples/config.example.json` 为结构。在 `.private/config.json` 中填写资料，权限保持 `0600`，父目录 `0700`。不要把真实值填回示例。
 
 | 配置项 | 含义 |

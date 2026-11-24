@@ -1,0 +1,73 @@
+// Android / FlClash: one airport, Japan transit, one Tokyo SOCKS5 residence.
+// Generate with scripts/mobile.mjs. The generated .private.js contains secrets.
+// Select this script in the active profile, save, and use Rule mode + Android VPN.
+// No desktop services, automatic transit switching or exit-IP watchdog.
+function main(config) {
+  var residential = __TOKYO_RESIDENTIAL_JSON__;
+  var EXIT = '🗼 全部流量 · 东京静态住宅';
+  var FRONT = '🇯🇵 日本中转（仅中转）';
+  var NODE = '🏠 东京静态住宅';
+  var reserved = [EXIT, FRONT, NODE, 'GLOBAL', 'DIRECT', 'REJECT'];
+  var seen = Object.create(null);
+  var supported = ['ss', 'ssr', 'vmess', 'vless', 'trojan', 'anytls',
+    'hysteria', 'hysteria2', 'tuic', 'socks5', 'http'];
+  var japan = (Array.isArray(config && config.proxies) ? config.proxies : []).filter(function (p) {
+    if (!p || typeof p.name !== 'string') return false;
+    var name = p.name.trim();
+    var region = /^(?:🇯🇵|V?日本|Japan(?:\s|$)|JP(?:\s|[-_]|$)|东京|東京|大阪|名古屋|丰田)/i.test(name);
+    if (!region || reserved.indexOf(name) >= 0 || /[\u0000-\u001f\u007f]/.test(name) ||
+        seen[name] || supported.indexOf(p.type) < 0 ||
+        typeof p.server !== 'string' || !p.server || /[\s/]/.test(p.server) ||
+        !Number.isInteger(p.port) || p.port < 1 || p.port > 65535 ||
+        ['dialer-proxy', 'interface-name', 'routing-mark'].some(function (key) {
+          return Object.prototype.hasOwnProperty.call(p, key);
+        })) return false;
+    seen[name] = true;
+    return true;
+  }).map(function (p) {
+    var copy = JSON.parse(JSON.stringify(p));
+    copy.name = copy.name.trim();
+    return copy;
+  });
+  if (!japan.length) throw new Error('MOBILE_NO_JAPAN_TRANSIT');
+  japan.sort(function (a, b) {
+    var preferred = ['🇯🇵 V日本 01', '🇯🇵 Japan 01'];
+    var ai = preferred.indexOf(a.name), bi = preferred.indexOf(b.name);
+    return (ai < 0 ? 10 : ai) - (bi < 0 ? 10 : bi);
+  });
+  if (residential.type !== 'socks5' || !residential.server || !residential.username || !residential.password ||
+      !Number.isInteger(residential.port) || residential.port < 1 || residential.port > 65535) {
+    throw new Error('MOBILE_RESIDENTIAL_INVALID');
+  }
+  var exit = {
+    name: NODE, type: 'socks5', server: residential.server, port: residential.port,
+    username: residential.username, password: residential.password,
+    tls: false, udp: false, 'ip-version': 'ipv4', 'dialer-proxy': FRONT
+  };
+  // Rebuild rather than merge: do not inherit subscription rules, hosts,
+  // providers, extra listeners, US credentials or desktop process bindings.
+  return {
+    mode: 'rule', ipv6: false, 'log-level': 'info',
+    'allow-lan': false, 'bind-address': '127.0.0.1', 'tcp-concurrent': true,
+    'find-process-mode': 'off', 'geo-auto-update': false,
+    profile: { 'store-selected': true, 'store-fake-ip': false },
+    proxies: japan.concat([exit]),
+    'proxy-groups': [
+      { name: EXIT, type: 'select', proxies: [NODE], 'disable-udp': true },
+      { name: FRONT, type: 'select', proxies: japan.map(function (p) { return p.name; }) },
+      { name: 'GLOBAL', type: 'select', proxies: [EXIT], hidden: true, 'disable-udp': true }
+    ],
+    rules: ['NETWORK,UDP,REJECT', 'MATCH,' + EXIT],
+    dns: {
+      enable: true, listen: '127.0.0.1:1053', ipv6: false,
+      'enhanced-mode': 'fake-ip', 'fake-ip-range': '198.18.0.1/16',
+      'fake-ip-filter': ['+.lan', '+.local', 'localhost'],
+      'use-hosts': false, 'use-system-hosts': false, 'prefer-h3': false,
+      'respect-rules': true,
+      // Bootstrap DNS for proxy hosts is separate from destination DNS.
+      'default-nameserver': ['223.5.5.5', '223.6.6.6'],
+      'proxy-server-nameserver': ['https://223.5.5.5/dns-query', 'https://223.6.6.6/dns-query'],
+      nameserver: ['https://1.1.1.1/dns-query#' + EXIT]
+    }
+  };
+}
