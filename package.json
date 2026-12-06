@@ -1,15 +1,18 @@
 {
   "name": "clash-verge-macos-template",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Clash/Mihomo routing, a macOS Tokyo gateway and an Android FlClash template",
-  "engines": { "node": ">=22" },
+  "description": "Clash/Mihomo routing, macOS Tokyo and Mac mini Vietnam gateways, and Android FlClash templates",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs mini/tests/*.test.mjs",
     "check": "node scripts/check.mjs",
     "audit:public": "node scripts/public-audit.mjs",
     "demo": "node scripts/toolkit.mjs render --config examples/config.example.json --out .private/demo --demo",
-    "pack:public": "node scripts/pack-public.mjs"
+    "pack:public": "node scripts/pack-public.mjs",
+    "test:mini": "node --test --test-concurrency=1 mini/tests/*.test.mjs"
   }
 }

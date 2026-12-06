@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "demo": true,
+  "providers": {
+    "bygcloud": {
+      "subscriptionUrl": "",
+      "nodes": [
+        {
+          "name": "🇭🇰 V香港 01",
+          "type": "vless",
+          "server": "hk-bygcloud.example.invalid",
+          "port": 443,
+          "uuid": "00000000-0000-4000-8000-000000000001",
+          "tls": true,
+          "servername": "edge.example.invalid",
+          "network": "tcp"
+        },
+        {
+          "name": "🇺🇸 V美国 01",
+          "type": "vless",
+          "server": "us-bygcloud.example.invalid",
+          "port": 443,
+          "uuid": "00000000-0000-4000-8000-000000000001",
+          "tls": true,
+          "servername": "edge.example.invalid",
+          "network": "tcp"
+        }
+      ]
+    },
+    "nexitally": {
+      "subscriptionUrl": "",
+      "nodes": [
+        {
+          "name": "🇭🇰 Hong Kong 01",
+          "type": "anytls",
+          "server": "hk-nexitally.example.invalid",
+          "port": 443,
+          "password": "EXAMPLE_ONLY",
+          "sni": "edge.example.invalid"
+        },
+        {
+          "name": "🇺🇸 USA 01",
+          "type": "anytls",
+          "server": "us-nexitally.example.invalid",
+          "port": 443,
+          "password": "EXAMPLE_ONLY",
+          "sni": "edge.example.invalid"
+        }
+      ]
+    }
+  },
+  "residential": {
+    "us": {
+      "server": "us.example.invalid",
+      "port": 1080,
+      "username": "EXAMPLE_ONLY",
+      "password": "EXAMPLE_ONLY",
+      "expectedIp": "198.51.100.10"
+    },
+    "vietnam": {
+      "server": "vietnam.example.invalid",
+      "port": 1080,
+      "username": "EXAMPLE_ONLY",
+      "password": "EXAMPLE_ONLY",
+      "expectedIp": "192.0.2.20"
+    }
+  }
+}

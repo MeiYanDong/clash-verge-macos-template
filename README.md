@@ -1,8 +1,10 @@
-# Clash Verge macOS 与 Android 模板
+# Clash Verge macOS、Mac mini 与 Android 模板
 
 将双机场分流、美国住宅链路和 Claude 东京通道整理为可配置的本地工程，并提供独立的 Android / FlClash 全局东京住宅脚本。仓库只包含公开源码、虚构示例和测试；使用者提供自己的订阅、住宅账号及预期出口 IP。
 
-**当前为 0.2.0 分享候选。** 新增手机版生成器和导入说明；手机实机验收尚未完成。macOS 部分已有源码回归、隔离解析及本机编译检查，尚未在另一台干净 Mac 完成管理员安装、真实出口、重启和登录验收。详见 [验证记录](docs/VERIFICATION.md)。
+**当前为 0.3.0 分享候选。** 新增 Mac mini 越南分流、只读 Claude 菜单栏状态灯和首次安装工具；保留原有东京版与手机版。已有源码回归、隔离解析及本机编译检查，尚未在另一台干净 Mac 完成管理员安装、真实出口、重启和登录验收。详见 [验证记录](docs/VERIFICATION.md)。
+
+**Mac mini 从这里开始：[越南网络与 Claude 状态灯](mini/README.md)。** 普通 Chrome 按网站分流，Claude 专用浏览器走越南。使用独立的 `mini/scripts/toolkit.mjs`，不要与下面东京版的安装命令混用。
 
 **安卓手机从这里开始：[FlClash 手机版配置与导入](docs/MOBILE.md)。** 默认全部走东京住宅，使用单机场，不需要安装 macOS 服务。
 
@@ -58,7 +60,7 @@ npm run audit:public
 npm run pack:public
 ```
 
-只分享 `dist/clash-verge-macos-template-0.2.0.zip`，其中包含手机版源码和说明。导出严格使用 `PUBLIC-FILES.json` 清单，包含源码而不包含 Node/Mihomo 可执行文件；`.private`、安装包、浏览器数据、回执和 Git 历史不会进入压缩包。首次修改公开文件集后必须人工复核并更新清单。已存在的同名导出不会被覆盖。
+只分享 `dist/clash-verge-macos-template-0.3.0.zip`，其中包含 mini、手机版及原 macOS 版源码和说明。导出严格使用 `PUBLIC-FILES.json` 清单，包含源码而不包含 Node/Mihomo 可执行文件；`.private`、安装包、浏览器数据、回执和 Git 历史不会进入压缩包。首次修改公开文件集后必须人工复核并更新清单。已存在的同名导出不会被覆盖。
 
 不要直接压缩工作目录，也不要分享生成的 `main.private.yaml` 或手机版 `.private.js`。它们含有使用者自己的订阅或代理凭据。
 
